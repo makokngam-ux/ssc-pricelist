@@ -2153,7 +2153,7 @@ button,input,textarea { font-family:'IBM Plex Sans Thai','Inter',sans-serif; }
 .kind-chip svg{width:13px;height:13px}
 .kind-home{background:#e4eefb;color:#174a8c}
 .kind-ci{background:#e3f3e7;color:#1b6535}
-.card .kind-chip{margin:8px 0 2px}
+.card .kind-chip{margin:8px 0 2px;align-self:flex-start;width:fit-content}
 .qv-info .kind-chip{margin-left:8px}
 .qv-compare{margin:18px 0 6px;background:#f5f5f7;border-radius:16px;padding:14px 16px}
 .qv-compare-title{font-size:13px;font-weight:700;margin-bottom:8px}
@@ -2182,6 +2182,19 @@ button,input,textarea { font-family:'IBM Plex Sans Thai','Inter',sans-serif; }
 .qv-weight-val small{display:block;font-size:10.5px;font-weight:500;color:#86868b}
 .qv-weight-note{margin-top:10px;font-size:12px;color:#65666b;line-height:1.5}
 @media(max-width:720px){.qv-weight{padding:12px}.qv-weight-row{grid-template-columns:minmax(0,1.3fr) minmax(40px,.7fr) auto;gap:8px;font-size:12px}}
+</style>
+<style>/* ป้ายกระจก 1 ด้าน / 2 ด้าน ให้ต่างกัน + ป้ายบนรูปสินค้า (1 ธ.ค. 2026) */
+.row-glass.glass-1,.card-glass.glass-1{background:#fff !important;color:#3d4a5c !important;border:1.5px solid #9aa7b8 !important;box-shadow:none !important}
+.row-glass.glass-2,.card-glass.glass-2{background:#0f6f68 !important;color:#fff !important;border:1.5px solid #0f6f68 !important;box-shadow:none !important}
+.row-glass.glass-1 svg,.card-glass.glass-1 svg{color:#3d4a5c}
+.row-glass.glass-2 svg,.card-glass.glass-2 svg{color:#fff}
+.row .row-img,.qv-image{position:relative}
+.img-badge{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);z-index:2;display:inline-flex;align-items:center;gap:4px;background:#5b2a91;color:#fff;font-size:11.5px;font-weight:700;line-height:1;padding:5px 10px;border-radius:999px;white-space:nowrap;box-shadow:0 2px 8px rgba(91,42,145,.35);pointer-events:none}
+.img-badge svg{width:12px;height:12px}
+.card .img-badge{bottom:14px;font-size:12.5px;padding:6px 12px}
+.qv-image .img-badge{bottom:18px;font-size:14px;padding:8px 16px}
+.qv-image .img-badge svg{width:15px;height:15px}
+@media(max-width:720px){.row .img-badge{bottom:4px;font-size:10px;padding:4px 7px;gap:3px}.row .img-badge svg{width:10px;height:10px}.qv-image .img-badge{bottom:8px;font-size:12px;padding:6px 12px}}
 </style>
 </head>
 <body>
@@ -2506,7 +2519,7 @@ const PRODUCTS = [
       img:'img-v3/longi-650-lr8-front-back.webp',
       specs:[{l:'Watt',v:'650W (+25% หลัง)'},{l:'น้ำหนัก',v:'33.5 kg'},{l:'Eff.',v:'24.1%'},{l:'฿/W',v:'5.50'},{l:'รับประกัน',v:'15 ปี'}],
       more:[{l:'รับประกันกำลังผลิต',v:'30 ปี'}] },
-    { id:'longi540', spot:true, tis:'61730 เล่ม 2-2567', cat:'panel', name:'LONGi Hi-MO X10 Guardian LR7-60HVHL-540M', brand:'LONGi', model:'LR7-60HVHL-540M', subcat:'แผงโซล่าร์ Premium', price:3510, ppw:6.5, watt:540, stock:'soon', tag:'new', glassType:'กระจกด้านเดียว', kind:'น้ำหนักเบา 16.3 kg', kindIcon:'feather', kindTone:'light',
+    { id:'longi540', spot:true, tis:'61730 เล่ม 2-2567', cat:'panel', name:'LONGi Hi-MO X10 Guardian LR7-60HVHL-540M', brand:'LONGi', model:'LR7-60HVHL-540M', subcat:'แผงโซล่าร์ Premium', price:3510, ppw:6.5, watt:540, stock:'soon', tag:'new', glassType:'กระจกด้านเดียว', kind:'น้ำหนักเบา 16.3 kg', kindIcon:'feather', kindTone:'light', imgBadge:'เบา 16.3 kg', imgBadgeIcon:'feather',
       feature:'แผงน้ำหนักเบา 16.3 kg · ไม่เป็นภาระโครงสร้าง · เหมาะกับโรงงานที่ไม่ต้องการปรับหรือเสริมโครงสร้างหลังคาใหม่', featureIcon:'feather',
       img:'img-v3/longi-guardian-540-front-back.webp',
       specs:[{l:'Watt',v:'540W'},{l:'น้ำหนัก',v:'16.3 kg'},{l:'Eff.',v:'23.9%'},{l:'฿/W',v:'6.50'},{l:'รับประกัน',v:'15 ปี'}],
@@ -2788,6 +2801,9 @@ function featureHTML(p){
     return `<span class="feature-highlight"><i data-lucide="${icon}"></i> ${p.feature}</span>`;
 }
 
+function imgBadgeHTML(p){
+    return p.imgBadge ? `<span class="img-badge"><i data-lucide="${p.imgBadgeIcon || 'feather'}"></i> ${p.imgBadge}</span>` : '';
+}
 function kindChipHTML(p){
     return p.kind ? `<span class="kind-chip kind-${p.kindTone || 'home'}"><i data-lucide="${p.kindIcon || 'tag'}"></i> ${p.kind}</span>` : '';
 }
@@ -2829,8 +2845,9 @@ function weightHTML(p){
 function glassBadgeHTML(p, variant){
     if (!p.glassType) return '';
     const cls = variant === 'card' ? 'card-glass' : 'row-glass';
-    const icon = /2\s*ด้าน/.test(p.glassType) ? 'layers' : 'rectangle-horizontal';
-    return `<span class="${cls}"><i data-lucide="${icon}"></i> ${p.glassType}</span>`;
+    const dual = /2\s*ด้าน/.test(p.glassType);
+    const icon = dual ? 'layers' : 'rectangle-horizontal';
+    return `<span class="${cls} ${dual ? 'glass-2' : 'glass-1'}"><i data-lucide="${icon}"></i> ${p.glassType}</span>`;
 }
 
 function pairBadgeHTML(p, variant){
@@ -2875,6 +2892,7 @@ function renderCard(p) {
                 ${stockBadge}
                 ${glassBadgeHTML(p, 'card')}
                 ${img}
+                ${imgBadgeHTML(p)}
             </div>
             <div class="card-body">
                 <div class="card-brand">${p.subcat}</div>
@@ -2924,7 +2942,7 @@ function renderRow(p) {
     return `
         <div class="row${featured}${p.spot ? ' is-spot' : ''}" data-id="${p.id}">
             ${p.spot ? '<span class="spot-badge">NEW</span>' : ''}
-            <div class="row-img">${img}</div>
+            <div class="row-img">${img}${imgBadgeHTML(p)}</div>
             <div class="row-info">
                 <div class="row-top">
                     <span class="row-brand">${p.brand}</span>
@@ -3352,7 +3370,7 @@ function openQuickView(productId) {
         ? `<img src="${p.img}" alt="${p.name}" onerror="this.replaceWith(Object.assign(document.createElement('div'),{innerHTML:'<i data-lucide=image></i>',style:'color:#ccc;font-size:60px'}));lucide.createIcons();">`
         : '<i data-lucide="image" style="width:60px;height:60px;color:#ccc"></i>';
     document.getElementById('qv-content').innerHTML = `
-        <div class="qv-image">${img}</div>
+        <div class="qv-image">${img}${imgBadgeHTML(p)}</div>
         <div class="qv-info">
             <div class="qv-brand">${p.brand} · ${p.subcat}</div>
             <h2 class="qv-name">${p.name}</h2>
