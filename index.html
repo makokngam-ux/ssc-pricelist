@@ -2191,10 +2191,11 @@ button,input,textarea { font-family:'IBM Plex Sans Thai','Inter',sans-serif; }
 .row .row-img,.qv-image{position:relative}
 .img-badge{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);z-index:2;display:inline-flex;align-items:center;gap:4px;background:#5b2a91;color:#fff;font-size:11.5px;font-weight:700;line-height:1;padding:5px 10px;border-radius:999px;white-space:nowrap;box-shadow:0 2px 8px rgba(91,42,145,.35);pointer-events:none}
 .img-badge svg{width:12px;height:12px}
+.img-badge.img-badge-teal{background:#0f6f68;box-shadow:0 2px 8px rgba(15,111,104,.35)}
 .card .img-badge{bottom:14px;font-size:12.5px;padding:6px 12px}
 .qv-image .img-badge{bottom:18px;font-size:14px;padding:8px 16px}
 .qv-image .img-badge svg{width:15px;height:15px}
-@media(max-width:720px){.row .img-badge{bottom:4px;font-size:10px;padding:4px 7px;gap:3px}.row .img-badge svg{width:10px;height:10px}.qv-image .img-badge{bottom:8px;font-size:12px;padding:6px 12px}}
+@media(max-width:720px){.row .img-badge{bottom:4px;font-size:9.5px;padding:4px 6px;gap:0;letter-spacing:-.1px}.row .img-badge svg{display:none}.qv-image .img-badge{bottom:8px;font-size:12px;padding:6px 12px}}
 </style>
 </head>
 <body>
@@ -2514,7 +2515,7 @@ const PRODUCTS = [
       img:'img-v3/longi-650-lr7-front-back.webp',
       specs:[{l:'Watt',v:'650W'},{l:'น้ำหนัก',v:'28.5 kg'},{l:'Eff.',v:'24.1%'},{l:'฿/W',v:'5.50'},{l:'รับประกัน',v:'15 ปี'}],
       more:[{l:'รับประกันกำลังผลิต',v:'30 ปี'}] },
-    { id:'longi650_lr8', tis:'61730 เล่ม 2-2567', cat:'panel', name:'LONGi Hi-MO X10 Scientist LR8-66HVD-650M', brand:'LONGi', model:'LR8-66HVD-650M', subcat:'แผงโซล่าร์ Premium', price:3575, ppw:5.5, watt:650, stock:'preorder', stockNote:'30-45 วัน', glassType:'กระจก 2 ด้าน', kind:'สำหรับโรงงาน · C&I', kindIcon:'factory', kindTone:'ci',
+    { id:'longi650_lr8', tis:'61730 เล่ม 2-2567', cat:'panel', name:'LONGi Hi-MO X10 Scientist LR8-66HVD-650M', brand:'LONGi', model:'LR8-66HVD-650M', subcat:'แผงโซล่าร์ Premium', price:3575, ppw:5.5, watt:650, stock:'preorder', stockNote:'30-45 วัน', glassType:'กระจก 2 ด้าน', kind:'สำหรับโรงงาน · C&I', kindIcon:'factory', kindTone:'ci', imgBadge:'ด้านหลัง +25%', imgBadgeIcon:'layers', imgBadgeTone:'teal',
       feature:'เหมาะกับโรงงาน/C&I · Bifacial Dual Glass 2+2mm · 33.5 kg · 132 cells (6×22) · +25% พลังงานจากด้านหลัง · 75% bifaciality', featureIcon:'factory',
       img:'img-v3/longi-650-lr8-front-back.webp',
       specs:[{l:'Watt',v:'650W (+25% หลัง)'},{l:'น้ำหนัก',v:'33.5 kg'},{l:'Eff.',v:'24.1%'},{l:'฿/W',v:'5.50'},{l:'รับประกัน',v:'15 ปี'}],
@@ -2524,7 +2525,7 @@ const PRODUCTS = [
       img:'img-v3/longi-guardian-540-front-back.webp',
       specs:[{l:'Watt',v:'540W'},{l:'น้ำหนัก',v:'16.3 kg'},{l:'Eff.',v:'23.9%'},{l:'฿/W',v:'6.50'},{l:'รับประกัน',v:'15 ปี'}],
       more:[{l:'รับประกันกำลังผลิต',v:'30 ปี'},{l:'ขนาด',v:'1990 × 1134 × 30 mm'},{l:'กระจก',v:'ด้านเดียว 1.6 mm'},{l:'เซลล์',v:'120 (6×20)'},{l:'รับแรงกดด้านหน้า / ด้านหลัง',v:'3600 / 2400 Pa'}] },
-    { id:'longi625', spot:true, tis:'61730 เล่ม 2-2567', cat:'panel', name:'LONGi Hi-MO X6 Max Scientist LR8-66HTD-625M', brand:'LONGi', model:'LR8-66HTD-625M', subcat:'แผงโซล่าร์ Premium', price:2875, ppw:4.6, watt:625, stock:'soon', tag:'new', glassType:'กระจก 2 ด้าน', kind:'สำหรับโรงงาน · C&I', kindIcon:'factory', kindTone:'ci',
+    { id:'longi625', spot:true, tis:'61730 เล่ม 2-2567', cat:'panel', name:'LONGi Hi-MO X6 Max Scientist LR8-66HTD-625M', brand:'LONGi', model:'LR8-66HTD-625M', subcat:'แผงโซล่าร์ Premium', price:2875, ppw:4.6, watt:625, stock:'soon', tag:'new', glassType:'กระจก 2 ด้าน', kind:'สำหรับโรงงาน · C&I', kindIcon:'factory', kindTone:'ci', imgBadge:'ด้านหลัง +25%', imgBadgeIcon:'layers', imgBadgeTone:'teal',
       feature:'เหมาะกับโรงงาน/C&I · Bifacial Dual Glass 2+2mm · 33.5 kg · 132 cells (6×22) · +25% พลังงานจากด้านหลัง · 70% bifaciality', featureIcon:'factory',
       img:'img-v3/longi-x6max-625-front-back.webp',
       specs:[{l:'Watt',v:'625W (+25% หลัง)'},{l:'น้ำหนัก',v:'33.5 kg'},{l:'Eff.',v:'23.14%'},{l:'฿/W',v:'4.60'},{l:'รับประกัน',v:'15 ปี'}],
@@ -2802,7 +2803,7 @@ function featureHTML(p){
 }
 
 function imgBadgeHTML(p){
-    return p.imgBadge ? `<span class="img-badge"><i data-lucide="${p.imgBadgeIcon || 'feather'}"></i> ${p.imgBadge}</span>` : '';
+    return p.imgBadge ? `<span class="img-badge${p.imgBadgeTone ? ' img-badge-' + p.imgBadgeTone : ''}"><i data-lucide="${p.imgBadgeIcon || 'feather'}"></i> ${p.imgBadge}</span>` : '';
 }
 function kindChipHTML(p){
     return p.kind ? `<span class="kind-chip kind-${p.kindTone || 'home'}"><i data-lucide="${p.kindIcon || 'tag'}"></i> ${p.kind}</span>` : '';
