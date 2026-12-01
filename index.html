@@ -2148,6 +2148,26 @@ button,input,textarea { font-family:'IBM Plex Sans Thai','Inter',sans-serif; }
 .qv-tag.new.spot svg{display:none}
 @media(max-width:720px){.spot-badge{left:18px;font-size:11px}}
 </style>
+<style>/* LONGi 650W สองรุ่น: ป้ายบอกประเภท + ตารางเทียบใน Quick View (1 ธ.ค. 2026) */
+.kind-chip{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;line-height:1;padding:5px 11px;border-radius:999px;white-space:nowrap;vertical-align:middle}
+.kind-chip svg{width:13px;height:13px}
+.kind-home{background:#e4eefb;color:#174a8c}
+.kind-ci{background:#e3f3e7;color:#1b6535}
+.card .kind-chip{margin:8px 0 2px}
+.qv-info .kind-chip{margin-left:8px}
+.qv-compare{margin:18px 0 6px;background:#f5f5f7;border-radius:16px;padding:14px 16px}
+.qv-compare-title{font-size:13px;font-weight:700;margin-bottom:8px}
+.qv-compare table{width:100%;border-collapse:collapse;font-size:12.5px}
+.qv-compare th,.qv-compare td{text-align:left;padding:7px 8px;border-bottom:1px solid #e3e4e8;vertical-align:top}
+.qv-compare tr:last-child td{border-bottom:0}
+.qv-compare th{font-size:12.5px;font-weight:700;white-space:nowrap}
+.qv-compare th small{display:block;font-size:10.5px;font-weight:600;color:#9a490d}
+.qv-compare td:first-child{color:#65666b;white-space:nowrap}
+.qv-compare .me{background:#fff;font-weight:600}
+.qv-compare-link{margin-top:10px;border:0;background:transparent;color:#9a490d;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;padding:4px 0}
+.qv-compare-link:hover{text-decoration:underline}
+@media(max-width:720px){.qv-compare{padding:12px}.qv-compare table{font-size:12px}.qv-compare th,.qv-compare td{padding:6px 5px}.qv-compare td:first-child{white-space:normal}}
+</style>
 </head>
 <body>
 <div id="page-scroll">
@@ -2461,14 +2481,14 @@ const PRODUCTS = [
       img:'img-v3/ppm-tis.webp',
       specs:[{l:'Watt',v:'720W'},{l:'฿/W',v:'12.50'},{l:'มอก.',v:'✓'},{l:'รับประกัน',v:'15 ปี'}],
       more:[{l:'รับประกันกำลังผลิต',v:'30 ปี'},{l:'ประสิทธิภาพ',v:'23.2%'},{l:'ขนาด',v:'2384 × 1303 × 35 mm'},{l:'น้ำหนัก',v:'40.0 kg'},{l:'เซลล์',v:'N-type TOPCon 132 half-cut'},{l:'กระจก',v:'รวม 4 mm'}] },
-    { id:'longi650', tis:'61730 เล่ม 2-2567', cat:'panel', name:'LONGi Hi-MO X10 Scientist LR7-72HVH-650M', brand:'LONGi', model:'LR7-72HVH-650M', subcat:'แผงโซล่าร์ Premium', price:3575, ppw:5.5, watt:650, stock:'in', glassType:'กระจกด้านเดียว',
+    { id:'longi650', tis:'61730 เล่ม 2-2567', cat:'panel', name:'LONGi Hi-MO X10 Scientist LR7-72HVH-650M', brand:'LONGi', model:'LR7-72HVH-650M', subcat:'แผงโซล่าร์ Premium', price:3575, ppw:5.5, watt:650, stock:'in', glassType:'กระจกด้านเดียว', kind:'สำหรับบ้าน', kindIcon:'house', kindTone:'home',
       feature:'เหมาะกับบ้านพักอาศัย · Mono-facial Single Glass 3.2mm · เบา 28.5 kg · 144 cells (6×24) · Max Eff. 24.8%', featureIcon:'house',
-      img:'img-v3/longi.webp',
+      img:'img-v3/longi-650-lr7-front-back.webp',
       specs:[{l:'Watt',v:'650W'},{l:'น้ำหนัก',v:'28.5 kg'},{l:'Eff.',v:'24.1%'},{l:'฿/W',v:'5.50'},{l:'รับประกัน',v:'15 ปี'}],
       more:[{l:'รับประกันกำลังผลิต',v:'30 ปี'}] },
-    { id:'longi650_lr8', tis:'61730 เล่ม 2-2567', cat:'panel', name:'LONGi Hi-MO X10 Scientist LR8-66HVD-650M', brand:'LONGi', model:'LR8-66HVD-650M', subcat:'แผงโซล่าร์ Premium', price:3575, ppw:5.5, watt:650, stock:'preorder', stockNote:'30-45 วัน', glassType:'กระจก 2 ด้าน',
+    { id:'longi650_lr8', tis:'61730 เล่ม 2-2567', cat:'panel', name:'LONGi Hi-MO X10 Scientist LR8-66HVD-650M', brand:'LONGi', model:'LR8-66HVD-650M', subcat:'แผงโซล่าร์ Premium', price:3575, ppw:5.5, watt:650, stock:'preorder', stockNote:'30-45 วัน', glassType:'กระจก 2 ด้าน', kind:'สำหรับโรงงาน · C&I', kindIcon:'factory', kindTone:'ci',
       feature:'เหมาะกับโรงงาน/C&I · Bifacial Dual Glass 2+2mm · 33.5 kg · 132 cells (6×22) · +25% พลังงานจากด้านหลัง · 75% bifaciality', featureIcon:'factory',
-      img:'img-v3/longi.webp',
+      img:'img-v3/longi-650-lr8-front-back.webp',
       specs:[{l:'Watt',v:'650W (+25% หลัง)'},{l:'น้ำหนัก',v:'33.5 kg'},{l:'Eff.',v:'24.1%'},{l:'฿/W',v:'5.50'},{l:'รับประกัน',v:'15 ปี'}],
       more:[{l:'รับประกันกำลังผลิต',v:'30 ปี'}] },
     { id:'longi540', spot:true, tis:'61730 เล่ม 2-2567', cat:'panel', name:'LONGi Hi-MO X10 Guardian LR7-60HVHL-540M', brand:'LONGi', model:'LR7-60HVHL-540M', subcat:'แผงโซล่าร์ Premium', price:3510, ppw:6.5, watt:540, stock:'soon', tag:'new', glassType:'กระจกด้านเดียว',
@@ -2753,6 +2773,31 @@ function featureHTML(p){
     return `<span class="feature-highlight"><i data-lucide="${icon}"></i> ${p.feature}</span>`;
 }
 
+function kindChipHTML(p){
+    return p.kind ? `<span class="kind-chip kind-${p.kindTone || 'home'}"><i data-lucide="${p.kindIcon || 'tag'}"></i> ${p.kind}</span>` : '';
+}
+// ตารางเทียบ LONGi 650W สองรุ่น (ข้อมูลจาก datasheet ของแต่ละรุ่น) แสดงใน Quick View
+const LONGI650_COMPARE = {
+    ids: ['longi650', 'longi650_lr8'],
+    heads: ['LR7-72HVH', 'LR8-66HVD'],
+    rows: [
+        ['เหมาะกับ', 'บ้านพักอาศัย', 'โรงงาน · C&I'],
+        ['กระจก', 'ด้านเดียว 3.2 mm', '2 ด้าน 2.0 + 2.0 mm'],
+        ['รับแสงด้านหลัง', 'ไม่รับ (ด้านหลังทึบ)', 'รับได้ · Bifaciality 75 ± 5%'],
+        ['น้ำหนัก', '28.5 kg', '33.5 kg'],
+        ['เซลล์', '144 (6×24)', '132 (6×22)'],
+        ['สถานะ', 'พร้อมส่ง', 'Pre-order 30-45 วัน']
+    ]
+};
+function compareHTML(p){
+    const c = LONGI650_COMPARE, me = c.ids.indexOf(p.id);
+    if (me < 0) return '';
+    const other = c.ids[1 - me];
+    return `<div class="qv-compare"><div class="qv-compare-title">เทียบ LONGi 650W สองรุ่น</div>
+        <table><thead><tr><th></th>${c.heads.map((h,i) => `<th class="${i === me ? 'me' : ''}">${h}${i === me ? '<small>รุ่นนี้</small>' : ''}</th>`).join('')}</tr></thead>
+        <tbody>${c.rows.map(r => `<tr><td>${r[0]}</td>${[1,2].map(i => `<td class="${i - 1 === me ? 'me' : ''}">${r[i]}</td>`).join('')}</tr>`).join('')}</tbody></table>
+        <button class="qv-compare-link" onclick="openQuickView('${other}')">ดูรุ่น ${c.heads[1 - me]} ›</button></div>`;
+}
 function glassBadgeHTML(p, variant){
     if (!p.glassType) return '';
     const cls = variant === 'card' ? 'card-glass' : 'row-glass';
@@ -2806,6 +2851,7 @@ function renderCard(p) {
             <div class="card-body">
                 <div class="card-brand">${p.subcat}</div>
                 <div class="card-model">${p.name}</div>
+                ${kindChipHTML(p)}
                 ${featureHTML(p)}
                 ${pairBadgeHTML(p, 'card')}
                 <div class="card-specs">
@@ -2855,6 +2901,7 @@ function renderRow(p) {
                 <div class="row-top">
                     <span class="row-brand">${p.brand}</span>
                     <span class="row-model">${p.name}</span>
+                    ${kindChipHTML(p)}
                     ${tag}
                     ${stockBadge}
                     ${glassBadgeHTML(p, 'row')}
@@ -3282,10 +3329,11 @@ function openQuickView(productId) {
             <div class="qv-brand">${p.brand} · ${p.subcat}</div>
             <h2 class="qv-name">${p.name}</h2>
             <div class="qv-model">รุ่น: ${p.model}</div>
-            <div>${stock}${tag}</div>
+            <div>${stock}${tag}${kindChipHTML(p)}</div>
             ${feature}
             ${tisBadgeHTML(p,true)}
             <div class="qv-specs">${specs}${p.tis ? `<div class="qv-spec-row"><span class="qv-spec-label">มอก.</span><span class="qv-spec-value">${p.tis}</span></div>` : ''}</div>
+            ${compareHTML(p)}
             <div class="qv-price-row"><div class="qv-price">${fmt(p.price)}</div>${unit}<span class="qv-vat-label">ไม่รวม VAT 7%</span></div>
             <div class="qv-actions">
                 ${dsBtn}
