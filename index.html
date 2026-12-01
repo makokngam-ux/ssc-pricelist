@@ -2139,6 +2139,15 @@ button,input,textarea { font-family:'IBM Plex Sans Thai','Inter',sans-serif; }
 @media(max-width:720px){.quick-inner{padding:7px 12px;gap:8px}.quick-bar .sort-select{max-width:132px}}
 @media(prefers-reduced-motion:reduce){.quick-bar,.quick-bar.show{transition:none}}
 </style>
+<style>/* ป้าย NEW แบบเด่น สำหรับรุ่นที่ตั้ง spot:true (1 ธ.ค. 2026) */
+.row.is-spot{position:relative}
+.spot-badge{position:absolute;top:-11px;left:22px;z-index:3;background:#d92d20;color:#fff;font-family:'Inter',sans-serif;font-size:11.5px;font-weight:800;letter-spacing:.8px;line-height:1;padding:6px 11px;border-radius:999px;box-shadow:0 3px 10px rgba(217,45,32,.38);pointer-events:none}
+.spot-badge.spot-inline{position:static;display:inline-block}
+.row.is-spot,.card.is-spot{box-shadow:0 0 0 1.5px #e3a78a,0 10px 28px rgba(217,45,32,.09) !important}
+.qv-tag.new.spot{background:#d92d20 !important;color:#fff !important}
+.qv-tag.new.spot svg{display:none}
+@media(max-width:720px){.spot-badge{left:18px;font-size:11px}}
+</style>
 </head>
 <body>
 <div id="page-scroll">
@@ -2462,12 +2471,12 @@ const PRODUCTS = [
       img:'img-v3/longi.webp',
       specs:[{l:'Watt',v:'650W (+25% หลัง)'},{l:'น้ำหนัก',v:'33.5 kg'},{l:'Eff.',v:'24.1%'},{l:'฿/W',v:'5.50'},{l:'รับประกัน',v:'15 ปี'}],
       more:[{l:'รับประกันกำลังผลิต',v:'30 ปี'}] },
-    { id:'longi540', tis:'61730 เล่ม 2-2567', cat:'panel', name:'LONGi Hi-MO X10 Guardian LR7-60HVHL-540M', brand:'LONGi', model:'LR7-60HVHL-540M', subcat:'แผงโซล่าร์ Premium', price:3510, ppw:6.5, watt:540, stock:'soon', tag:'new', glassType:'กระจกด้านเดียว',
+    { id:'longi540', spot:true, tis:'61730 เล่ม 2-2567', cat:'panel', name:'LONGi Hi-MO X10 Guardian LR7-60HVHL-540M', brand:'LONGi', model:'LR7-60HVHL-540M', subcat:'แผงโซล่าร์ Premium', price:3510, ppw:6.5, watt:540, stock:'soon', tag:'new', glassType:'กระจกด้านเดียว',
       feature:'แผงน้ำหนักเบา 16.3 kg · ไม่เป็นภาระโครงสร้าง · เหมาะกับโรงงานที่ไม่ต้องการปรับหรือเสริมโครงสร้างหลังคาใหม่', featureIcon:'feather',
       img:'img-v3/longi-guardian-540.webp',
       specs:[{l:'Watt',v:'540W'},{l:'น้ำหนัก',v:'16.3 kg'},{l:'Eff.',v:'23.9%'},{l:'฿/W',v:'6.50'},{l:'รับประกัน',v:'15 ปี'}],
       more:[{l:'รับประกันกำลังผลิต',v:'30 ปี'},{l:'ขนาด',v:'1990 × 1134 × 30 mm'},{l:'กระจก',v:'ด้านเดียว 1.6 mm'},{l:'เซลล์',v:'120 (6×20)'},{l:'รับแรงกดด้านหน้า / ด้านหลัง',v:'3600 / 2400 Pa'}] },
-    { id:'longi625', tis:'61730 เล่ม 2-2567', cat:'panel', name:'LONGi Hi-MO X6 Max Scientist LR8-66HTD-625M', brand:'LONGi', model:'LR8-66HTD-625M', subcat:'แผงโซล่าร์ Premium', price:2875, ppw:4.6, watt:625, stock:'soon', tag:'new', glassType:'กระจก 2 ด้าน',
+    { id:'longi625', spot:true, tis:'61730 เล่ม 2-2567', cat:'panel', name:'LONGi Hi-MO X6 Max Scientist LR8-66HTD-625M', brand:'LONGi', model:'LR8-66HTD-625M', subcat:'แผงโซล่าร์ Premium', price:2875, ppw:4.6, watt:625, stock:'soon', tag:'new', glassType:'กระจก 2 ด้าน',
       feature:'เหมาะกับโรงงาน/C&I · Bifacial Dual Glass 2+2mm · 33.5 kg · 132 cells (6×22) · +25% พลังงานจากด้านหลัง · 70% bifaciality', featureIcon:'factory',
       img:'img-v3/longi-x6max-625.webp',
       specs:[{l:'Watt',v:'625W (+25% หลัง)'},{l:'น้ำหนัก',v:'33.5 kg'},{l:'Eff.',v:'23.14%'},{l:'฿/W',v:'4.60'},{l:'รับประกัน',v:'15 ปี'}],
@@ -2733,6 +2742,7 @@ function renderGrid() {
 
 function tagBadgeHTML(p){
     if (p.tag === 'hot') return '<span class="tag-badge tag-hot"><i data-lucide="flame"></i> HOT</span>';
+    if (p.tag === 'new' && p.spot) return '';
     if (p.tag === 'new') return '<span class="tag-badge tag-new"><i data-lucide="sparkles"></i> NEW</span>';
     return '';
 }
@@ -2782,10 +2792,10 @@ function renderCard(p) {
         ? `<img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\\'card-img-placeholder\\'><i data-lucide=\\'image\\'></i><span>${p.brand}</span></div>';lucide.createIcons();">`
         : `<div class="card-img-placeholder"><i data-lucide="image"></i><span>${p.brand}</span></div>`;
     const unit = p.cat === 'panel' && p.price != null ? '<div class="card-price-unit">/แผง</div>' : '';
-    const tag = tagBadgeHTML(p);
+    const tag = p.spot ? '<span class="spot-badge spot-inline">NEW</span>' : tagBadgeHTML(p);
     const featured = p.featured ? ' featured' : '';
     return `
-        <div class="card${featured}" data-id="${p.id}">
+        <div class="card${featured}${p.spot ? ' is-spot' : ''}" data-id="${p.id}">
             <div class="card-img">
                 ${tag ? `<span class="card-tag">${tag}</span>` : ''}
                 <span class="card-badge${tag?' has-tag':''}">${p.brand}</span>
@@ -2838,7 +2848,8 @@ function renderRow(p) {
     const tag = tagBadgeHTML(p);
     const featured = p.featured ? ' featured' : '';
     return `
-        <div class="row${featured}" data-id="${p.id}">
+        <div class="row${featured}${p.spot ? ' is-spot' : ''}" data-id="${p.id}">
+            ${p.spot ? '<span class="spot-badge">NEW</span>' : ''}
             <div class="row-img">${img}</div>
             <div class="row-info">
                 <div class="row-top">
@@ -3261,7 +3272,7 @@ function openQuickView(productId) {
     const [sc, st, si] = stockMap[p.stock] || stockMap.in;
     const stock = `<span class="qv-stock ${sc}"><i data-lucide="${si}"></i> ${st}</span>`;
     const tag = p.tag === 'hot' ? '<span class="qv-tag hot"><i data-lucide="flame"></i> HOT</span>' :
-                p.tag === 'new' ? '<span class="qv-tag new"><i data-lucide="sparkles"></i> NEW</span>' : '';
+                p.tag === 'new' ? `<span class="qv-tag new${p.spot ? ' spot' : ''}"><i data-lucide="sparkles"></i> NEW</span>` : '';
     const img = p.img
         ? `<img src="${p.img}" alt="${p.name}" onerror="this.replaceWith(Object.assign(document.createElement('div'),{innerHTML:'<i data-lucide=image></i>',style:'color:#ccc;font-size:60px'}));lucide.createIcons();">`
         : '<i data-lucide="image" style="width:60px;height:60px;color:#ccc"></i>';
