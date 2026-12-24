@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SSC — Exclusive Pricelist | Q4/2569</title>
-<meta name="description" content="สินค้าของ SSC ที่คุณเลือกได้ — SolarEdge, Deye, Sunwoda, KSTAR, TCL, LONGi, Leapton, Solar PPM, IMT ราคา Q4/2569 จาก Siam Solar Cell เลือกสินค้า ปรับจำนวน แล้วขอใบเสนอราคาได้ทันที">
+<meta name="description" content="สินค้าของ SSC ที่คุณเลือกได้ — SolarEdge, Deye, Solplanet, Sunwoda, KSTAR, TCL, LONGi, Leapton, Solar PPM, IMT ราคา Q4/2569 จาก Siam Solar Cell เลือกสินค้า ปรับจำนวน แล้วขอใบเสนอราคาได้ทันที">
 <meta property="og:title" content="สินค้าของ SSC ที่คุณเลือกได้ — Price List Q4/2569">
-<meta property="og:description" content="Inverter SolarEdge/Deye · Battery Sunwoda/KSTAR/TCL · แผง LONGi/Leapton/Solar PPM · อุปกรณ์เสริม IMT — เลือกสินค้าแล้วขอใบเสนอราคาได้ทันที">
+<meta property="og:description" content="Inverter SolarEdge/Deye/Solplanet · Battery Sunwoda/KSTAR/TCL · แผง LONGi/Leapton/Solar PPM · อุปกรณ์เสริม IMT — เลือกสินค้าแล้วขอใบเสนอราคาได้ทันที">
 <meta property="og:type" content="website">
 <!-- Favicon & App Icons -->
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
@@ -2279,6 +2279,7 @@ button,input,textarea { font-family:'IBM Plex Sans Thai','Inter',sans-serif; }
             <button class="brand-chip" data-brand="KSTAR"><span class="brand-dot" style="background:#0072ce;--c:#0072ce"></span>KSTAR<span class="brand-close">×</span></button>
             <button class="brand-chip" data-brand="Leapton"><span class="brand-dot" style="background:#e60012;--c:#e60012"></span>Leapton<span class="brand-close">×</span></button>
             <button class="brand-chip" data-brand="Deye"><span class="brand-dot" style="background:#005bbb;--c:#005bbb"></span>Deye<span class="brand-close">×</span></button>
+            <button class="brand-chip" data-brand="Solplanet"><span class="brand-dot" style="background:#5b7fb4;--c:#5b7fb4"></span>Solplanet<span class="brand-close">×</span></button>
             <button class="brand-chip" data-brand="TCL"><span class="brand-dot" style="background:#c8102e;--c:#c8102e"></span>TCL<span class="brand-close">×</span></button>
             <button class="brand-chip" data-brand="Solar PPM"><span class="brand-dot" style="background:#f7941d;--c:#f7941d"></span>Solar PPM<span class="brand-close">×</span></button>
             <button class="brand-chip" data-brand="IMT"><span class="brand-dot" style="background:#5a5a5a;--c:#5a5a5a"></span>IMT<span class="brand-close">×</span></button>
@@ -2473,6 +2474,27 @@ const PRODUCTS = [
       feature:'Hybrid 3P 15kW · กำลังสูงสุดในซีรีส์', featureIcon:'battery-charging',
       img:'img-v3/deye.webp',
       specs:[{l:'AC',v:'15 kW'},{l:'Phase',v:'3P'},{l:'Type',v:'Hybrid'},{l:'รับประกัน',v:'10 ปี'}] },
+    // Solplanet (เพิ่ม 24 ธ.ค. 2026 · ยังไม่มีราคาขาย · สเปกจาก datasheet ผู้ผลิต)
+    { id:'sp_h5', cat:'inverter', name:'Solplanet ASW5000H-S2 Hybrid 5 kW', brand:'Solplanet', model:'ASW5000H-S2', subcat:'Hybrid Inverter', price:24480, stock:'soon', tag:'new',
+      feature:'Hybrid 1 เฟส 5 kW · เพิ่มแบต 16 kWh ได้ · จ่ายไฟสำรองตอนไฟดับ สลับภายใน 10 ms · IP66', featureIcon:'battery-charging',
+      img:'img-v3/solplanet-asw-h-s2.webp',
+      specs:[{l:'AC',v:'5 kW'},{l:'Phase',v:'1P'},{l:'Type',v:'Hybrid'},{l:'MPPT',v:'2'},{l:'รับประกัน',v:'10 ปี'}],
+      more:[{l:'กำลังแผงสูงสุด',v:'7,500 Wp'},{l:'แรงดัน PV สูงสุด',v:'550 V'},{l:'แบตเตอรี่',v:'48 V LiFePO4'},{l:'ชาร์จ / จ่ายแบตสูงสุด',v:'5,000 W / 5,000 W'},{l:'ไฟสำรอง (EPS)',v:'5,000 VA · สูงสุด 7,500 VA 10 วินาที'},{l:'ประสิทธิภาพสูงสุด',v:'97.6%'},{l:'ขนาด',v:'483 × 455 × 193.5 mm'},{l:'น้ำหนัก',v:'25.1 kg'}] },
+    { id:'sp_h10', cat:'inverter', name:'Solplanet ASW010K-SH Hybrid 10 kW', brand:'Solplanet', model:'ASW010K-SH', subcat:'Hybrid Inverter', price:38680, stock:'soon', tag:'new',
+      feature:'Hybrid 1 เฟส 10 kW · 3 MPPT · เพิ่มแบต 16 kWh ได้ · จ่ายไฟสำรองตอนไฟดับ สลับภายใน 10 ms · IP66', featureIcon:'battery-charging',
+      img:'img-v3/solplanet-asw-sh.webp',
+      specs:[{l:'AC',v:'10 kW'},{l:'Phase',v:'1P'},{l:'Type',v:'Hybrid'},{l:'MPPT',v:'3'},{l:'รับประกัน',v:'10 ปี'}],
+      more:[{l:'กำลังแผงสูงสุด',v:'20,000 Wp'},{l:'แรงดัน PV สูงสุด',v:'550 V'},{l:'แบตเตอรี่',v:'40–60 V · LiFePO4 / Lead-acid'},{l:'ชาร์จ / จ่ายแบตสูงสุด',v:'10,000 W'},{l:'ไฟสำรอง (EPS)',v:'10,000 VA · สูงสุด 20,000 VA 10 วินาที'},{l:'ประสิทธิภาพสูงสุด',v:'97.6%'},{l:'ขนาด',v:'484 × 679 × 230 mm'},{l:'น้ำหนัก',v:'34.5 kg'}] },
+    { id:'sp_g3680', cat:'inverter', name:'Solplanet ASW3680-S-G2 On-grid 3.68 kW', brand:'Solplanet', model:'ASW3680-S-G2', subcat:'On-grid Inverter', price:12380, stock:'soon', tag:'new',
+      feature:'On-grid 1 เฟส 3.68 kW · 2 MPPT · มี DC switch ในตัว · IP66', featureIcon:'zap',
+      img:'img-v3/solplanet-asw-s-g2.webp',
+      specs:[{l:'AC',v:'3.68 kW'},{l:'Phase',v:'1P'},{l:'Type',v:'On-grid'},{l:'MPPT',v:'2'},{l:'รับประกัน',v:'10 ปี'}],
+      more:[{l:'กำลังแผงสูงสุด',v:'5,520 Wp'},{l:'แรงดัน PV สูงสุด',v:'600 V'},{l:'กระแสขาเข้าสูงสุด',v:'16 A'},{l:'ประสิทธิภาพสูงสุด',v:'97.8%'},{l:'ขนาด',v:'368 × 325 × 145 mm'},{l:'น้ำหนัก',v:'9.5 kg'}] },
+    { id:'sp_g5000', cat:'inverter', name:'Solplanet ASW5000-S-G2 On-grid 5 kW', brand:'Solplanet', model:'ASW5000-S-G2', subcat:'On-grid Inverter', price:13380, stock:'soon', tag:'new',
+      feature:'On-grid 1 เฟส 5 kW · 2 MPPT · มี DC switch ในตัว · IP66', featureIcon:'zap',
+      img:'img-v3/solplanet-asw-s-g2.webp',
+      specs:[{l:'AC',v:'5 kW'},{l:'Phase',v:'1P'},{l:'Type',v:'On-grid'},{l:'MPPT',v:'2'},{l:'รับประกัน',v:'10 ปี'}],
+      more:[{l:'กำลังแผงสูงสุด',v:'7,500 Wp'},{l:'แรงดัน PV สูงสุด',v:'600 V'},{l:'กระแสขาเข้าสูงสุด',v:'16 A'},{l:'ประสิทธิภาพสูงสุด',v:'97.8%'},{l:'ขนาด',v:'368 × 325 × 145 mm'},{l:'น้ำหนัก',v:'9.5 kg'}] },
 
     // Optimizers
     { id:'s1500', cat:'optimizer', name:'SolarEdge S1500', brand:'SolarEdge', model:'S1500', subcat:'Power Optimizer', price:2390, stock:'in',
@@ -2615,6 +2637,18 @@ const PRODUCTS = [
       feature:'Smart Controller · จัดการ Solar + Battery + Grid ในตัวเดียว', featureIcon:'cpu',
       img:'img-v3/solaredge-clc1.webp',
       specs:[{l:'Type',v:'Controller'},{l:'รับประกัน',v:'5 ปี'}] },
+    { id:'sp_rsd', cat:'accessory', name:'Solplanet Sol-RSD02 G02 Rapid Shutdown', brand:'Solplanet', model:'Sol-RSD02 G02', subcat:'Rapid Shutdown', price:1420, stock:'soon', tag:'new',
+      feature:'ตัดไฟระดับแผง (Module-level Rapid Shutdown) · ดูข้อมูลรายแผงได้ · IP68', featureIcon:'shield',
+      img:'img-v3/solplanet-sol-rsd02.webp',
+      pairWith:'ใช้คู่กับ Transmitter Sol-TS01 G02',
+      specs:[{l:'Type',v:'Rapid Shutdown'},{l:'กระแส',v:'20 A'},{l:'IP',v:'IP68'}],
+      more:[{l:'แรงดันขาเข้า',v:'8–80 V (1 ช่อง) / 8–120 V (2 ช่อง)'},{l:'แรงดันระบบสูงสุด',v:'600 / 1000 / 1500 V'},{l:'ขนาด',v:'103 × 23 × 105 mm'},{l:'การสื่อสาร',v:'ABUS'},{l:'มาตรฐาน',v:'UL 1741, UL 3741, IEC/EN 62109'}] },
+    { id:'sp_ts', cat:'accessory', name:'Solplanet Sol-TS01 G02 RSD Transmitter', brand:'Solplanet', model:'Sol-TS01 G02', subcat:'Rapid Shutdown', price:4200, stock:'soon', tag:'new',
+      feature:'ตัวส่งสัญญาณสั่ง Rapid Shutdown · รองรับสูงสุด 10 สตริง · IP65', featureIcon:'radio',
+      img:'img-v3/solplanet-sol-ts.webp',
+      pairWith:'ใช้คู่กับ Sol-RSD02 G02',
+      specs:[{l:'Type',v:'RSD Transmitter'},{l:'สตริง',v:'สูงสุด 10'},{l:'IP',v:'IP65'}],
+      more:[{l:'รองรับแผงสูงสุด',v:'200 แผง'},{l:'ไฟเลี้ยง',v:'85–264 V · 2 W'},{l:'แรงดันสตริงสูงสุด',v:'1500 V'},{l:'ขนาดกล่อง',v:'240 × 101 × 340 mm'},{l:'การสื่อสาร',v:'ABUS · Wi-Fi / Ethernet'},{l:'มาตรฐาน',v:'UL 1741, UL 3741, IEC/EN 62109'}] },
 ];
 
 // ===== DATASHEET LINKS (จาก index.html เดิม) =====
