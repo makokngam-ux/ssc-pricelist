@@ -2233,7 +2233,24 @@ html.newyear .ny-badge{display:block}
 @media(max-width:720px){.ny-badge{right:6px}}
 </style>
 <style>
-.promo-link-2{border-top:1px solid #ecdcc4}
+/* การ์ดลิงก์โปร 2 ใบใต้แบนเนอร์โซลาร์ภาคประชาชน (24 ธ.ค. 2026 เจ้าของขอให้แถวลิงก์ดูดีขึ้น) */
+.promo-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:1140px;margin:0 auto;padding:0 0 16px}
+.promo-card{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 20px;border-radius:18px;background:#fff;border:1px solid #ecdcc4;border-left:5px solid #9a490d;text-decoration:none;color:#3d2305;box-shadow:0 4px 12px rgba(120,70,10,.08);transition:transform .15s,box-shadow .15s}
+.promo-card.pc-new{border-left-color:#c8322b}
+.promo-card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(120,70,10,.14)}
+.promo-card:focus-visible{outline:3px solid #f08a24;outline-offset:3px}
+.promo-card .pc-text{display:flex;flex-direction:column;gap:2px;min-width:0;text-align:left}
+.promo-card .pc-tag{align-self:flex-start;background:#9a490d;color:#fff;font-size:11.5px;font-weight:700;letter-spacing:.4px;padding:2px 10px;border-radius:999px;margin-bottom:3px}
+.promo-card.pc-new .pc-tag{background:#c8322b}
+.promo-card .pc-title{font-size:17px;font-weight:700;line-height:1.3;color:#1b1c1f}
+.promo-card .pc-sub{font-size:14px;color:#5d6068}
+.promo-card .pc-sub strong{color:#9a490d;font-weight:700}
+.promo-card .pc-go{flex-shrink:0;display:inline-flex;align-items:center;min-height:42px;padding:8px 16px;border-radius:999px;background:#faf0e2;color:#8a3f08;font-size:14px;font-weight:700;white-space:nowrap}
+.promo-card:hover .pc-go{background:#f6e2c4}
+@media(max-width:1180px){.promo-cards{margin-left:20px;margin-right:20px}}
+@media(max-width:860px){.promo-cards{grid-template-columns:1fr;gap:10px}}
+@media(max-width:720px){.promo-cards{margin:0 14px;padding-bottom:12px}.promo-card{padding:13px 16px;border-radius:16px}.promo-card .pc-title{font-size:15.5px}.promo-card .pc-sub{font-size:13px}.promo-card .pc-go{padding:8px 13px;font-size:13.5px}}
+@media(max-width:420px){.promo-card .pc-go{font-size:0;padding:0;width:40px;height:40px;min-height:40px;justify-content:center}.promo-card .pc-go::after{content:"›";font-size:22px;line-height:1}}
 </style>
 </head>
 <body>
@@ -2296,7 +2313,7 @@ html.newyear .ny-badge{display:block}
 </section>
 
 <!-- PROMO LINK -->
-<div class="promo-link-bar"><a class="promo-hero" href="promo-solar-prachachon.html"><span class="ph-text"><span class="ph-tag">โปรโมชันโครงการโซลาร์ภาคประชาชน</span><span class="ph-title">ชุดโซลาร์สำหรับบ้าน 10 แพ็กเกจ</span><span class="ph-sub">แผง LONGi 625 W + อินเวอร์เตอร์ Solplanet · ราคาอุปกรณ์เริ่มต้น <strong>28,000 บาท</strong></span></span><span class="ph-btn">ดูแพ็กเกจโปรโมชัน ›</span></a><a class="promo-link" href="promo-tcl-longi625.html"><b>โปรโมชัน</b><span>ชุด TCL BlueArk X1 + แผง LONGi 625W ราคาแผง <strong>4.60 บาท/วัตต์</strong></span><span class="go">ดูชุดโปรโมชัน ›</span></a><a class="promo-link promo-link-2" href="atmoce.html"><b>ใหม่</b><span>ATMOCE ชุดอุปกรณ์ไมโครอินเวอร์เตอร์ 1 เฟส และ 3 เฟส ราคาชุดเริ่มต้น <strong>22,250 บาท</strong></span><span class="go">ดูชุด ATMOCE ›</span></a></div>
+<div class="promo-link-bar"><a class="promo-hero" href="promo-solar-prachachon.html"><span class="ph-text"><span class="ph-tag">โปรโมชันโครงการโซลาร์ภาคประชาชน</span><span class="ph-title">ชุดโซลาร์สำหรับบ้าน 10 แพ็กเกจ</span><span class="ph-sub">แผง LONGi 625 W + อินเวอร์เตอร์ Solplanet · ราคาอุปกรณ์เริ่มต้น <strong>28,000 บาท</strong></span></span><span class="ph-btn">ดูแพ็กเกจโปรโมชัน ›</span></a><div class="promo-cards"><a class="promo-card" href="promo-tcl-longi625.html"><span class="pc-text"><span class="pc-tag">โปรโมชัน</span><span class="pc-title">ชุด TCL BlueArk X1 + แผง LONGi 625W</span><span class="pc-sub">ราคาแผง <strong>4.60 บาท/วัตต์</strong></span></span><span class="pc-go">ดูชุดโปรโมชัน ›</span></a><a class="promo-card pc-new" href="atmoce.html"><span class="pc-text"><span class="pc-tag">ใหม่</span><span class="pc-title">ATMOCE ชุดอุปกรณ์ไมโครอินเวอร์เตอร์</span><span class="pc-sub">ระบบ 1 เฟส และ 3 เฟส · ราคาชุดเริ่มต้น <strong>22,250 บาท</strong></span></span><span class="pc-go">ดูชุด ATMOCE ›</span></a></div></div>
 
 <!-- TRUST BAR -->
 <div class="trust-bar">
