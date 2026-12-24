@@ -2197,6 +2197,11 @@ button,input,textarea { font-family:'IBM Plex Sans Thai','Inter',sans-serif; }
 .qv-image .img-badge svg{width:15px;height:15px}
 @media(max-width:720px){.row .img-badge{bottom:4px;font-size:9.5px;padding:4px 6px;gap:0;letter-spacing:-.1px}.row .img-badge svg{display:none}.qv-image .img-badge{bottom:8px;font-size:12px;padding:6px 12px}}
 </style>
+<style>
+/* 24 ธ.ค. 2026: หมวดที่แบรนด์ที่เลือกไม่มีสินค้า ให้จางลง */
+#filters .chip.is-empty{opacity:.38 !important}
+#quick-cats button.is-empty{opacity:.4 !important}
+</style>
 </head>
 <body>
 <div id="page-scroll">
@@ -4040,6 +4045,42 @@ if (location.hash === '#quote') {
     if (ps) ps.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', update);
     sync(); update();
+})();
+</script>
+<script>
+// 24 ธ.ค. 2026: ให้ตัวเลขในหมวดนับตามแบรนด์และคำค้นที่เลือกอยู่ และไม่ให้เลือกแบรนด์คู่กับหมวดแล้วได้หน้าว่าง
+(function(){
+    const base = renderGrid;
+    let prevBrand = activeBrand, prevCat = activeCat;
+    const term = () => searchTerm.toLowerCase().trim();
+    const hit = (p, brand) => {
+        const t = term();
+        return (brand === 'all' || p.brand === brand) && (!t || p.name.toLowerCase().includes(t) || p.brand.toLowerCase().includes(t) || p.model.toLowerCase().includes(t) || (p.subcat && p.subcat.toLowerCase().includes(t)));
+    };
+    const counts = () => { const c = { all: 0 }; PRODUCTS.forEach(p => { if (hit(p, activeBrand)) { c.all++; c[p.cat] = (c[p.cat] || 0) + 1; } }); return c; };
+    const paint = () => {
+        const c = counts();
+        document.querySelectorAll('#filters .chip[data-cat]').forEach(el => {
+            const n = c[el.dataset.cat] || 0, num = el.querySelector('.chip-count');
+            if (num) num.textContent = n;
+            el.classList.toggle('is-empty', n === 0 && el.dataset.cat !== activeCat);
+        });
+        document.querySelectorAll('#quick-cats button[data-qcat]').forEach(el => {
+            const n = c[el.dataset.qcat] || 0, num = el.querySelector('span'), on = el.dataset.qcat === activeCat;
+            if (num) num.textContent = n;
+            el.classList.toggle('is-empty', n === 0 && !on);
+            el.classList.toggle('active', on); el.setAttribute('aria-pressed', String(on));
+        });
+    };
+    renderGrid = function(){
+        if (activeBrand !== 'all' && activeCat !== 'all' && !PRODUCTS.some(p => p.brand === activeBrand && p.cat === activeCat)) {
+            if (activeCat !== prevCat) { activeBrand = 'all'; renderBrandChips(); }   // กดหมวดที่แบรนด์นี้ไม่มี: แสดงทุกแบรนด์ในหมวดนั้น
+            else { activeCat = 'all'; renderFilters(); }                               // กดแบรนด์ที่ไม่มีในหมวดนี้: แสดงทุกหมวดของแบรนด์นั้น
+        }
+        prevBrand = activeBrand; prevCat = activeCat;
+        base(); paint();
+    };
+    paint();
 })();
 </script>
 </body>
